@@ -1,0 +1,31 @@
+# Dayan Motion Atlas
+
+> A visual decision system for choosing presentation motion by meaning rather than spectacle.
+
+Canonical site: https://kosmoray.github.io/dayan-motion-atlas/
+Source repository: https://github.com/Kosmoray/dayan-motion-atlas
+License: MIT
+
+## Direct answer
+
+Dayan Motion Atlas contains 32 semantic motion contracts for AI-built presentations. Each contract explains what meaning a motion carries, when to use it, when to avoid it, its trigger, fallback, reduced-motion behavior, dependencies, and primary sources.
+
+The central rule is: identify what must change in the audience's mind, name the semantic role, choose the smallest motion that explains it, and delete motion that adds spectacle without comprehension.
+
+## Inventory
+
+- 18 Ready: a browser demo and complete semantic contract are included.
+- 10 Recipe: a visual sketch and production implementation route are included.
+- 4 External: a visual sketch is included; production use needs Lottie, Rive, Three.js, or Theatre.js.
+
+Machine-readable contracts: https://github.com/Kosmoray/dayan-motion-atlas/blob/main/contracts.json
+
+## Primary pages
+
+- Live atlas: https://kosmoray.github.io/dayan-motion-atlas/
+- Prompt to stage: https://kosmoray.github.io/dayan-motion-atlas/concept-b-prompt-stage.html
+- Before and after: https://kosmoray.github.io/dayan-motion-atlas/concept-c-before-after.html
+
+## Scope boundary
+
+Motion Atlas is a semantic reference and browser gallery. It is not a presentation editor, rendering engine, or universal drop-in animation package.

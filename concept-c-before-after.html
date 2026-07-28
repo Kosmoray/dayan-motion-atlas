@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before / After — Dayan Motion Atlas</title>
+<link rel="icon" href="assets/dayan-mark.svg">
+<style>
+:root{--ink:#0b0b0c;--paper:#f7f3ea;--red:#c81e1e;--split:50%}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;overflow:hidden}
+.frame{width:100vw;height:100vh;min-height:620px;position:relative;color:var(--paper)}
+header{height:68px;position:absolute;inset:0 0 auto;z-index:20;border-bottom:1px solid rgba(247,243,234,.2);display:flex;align-items:center;justify-content:space-between;padding:0 3vw;font:700 11px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.13em}
+.brand{display:flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none;font-weight:700}.brand img{width:40px;height:40px}
+.badge{background:var(--red);color:#fff;padding:7px 9px}
+.compare{position:absolute;inset:0}
+.before,.after{position:absolute;inset:0;padding-top:68px;overflow:hidden}
+.before{background:#ececec;color:#222}
+.before-content{height:100%;padding:8vh 7vw;position:relative}
+.before small{font:700 12px "Helvetica Neue",Helvetica,Arial,sans-serif;color:#666;letter-spacing:.1em}.before h1{font:700 clamp(42px,6vw,92px)/1.02 "Helvetica Neue",Helvetica,Arial,sans-serif;margin:7vh 0 4vh;max-width:850px;letter-spacing:-.04em}
+.before p{font:20px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#555;max-width:650px}.bad-chart{position:absolute;right:8%;bottom:12%;width:37%;height:32%;display:flex;gap:6%;align-items:end;border-left:1px solid #aaa;border-bottom:1px solid #aaa;padding:20px}
+.bad-chart i{display:block;flex:1;background:#999;height:35%}.bad-chart i:nth-child(2){height:58%}.bad-chart i:nth-child(3){height:72%;background:#777}.bad-chart i:nth-child(4){height:79%}
+.after{background:radial-gradient(circle at 70% 42%,#27272a,#0b0b0c 54%);clip-path:inset(0 0 0 var(--split));color:var(--paper)}
+.after-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(247,243,234,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(247,243,234,.07) 1px,transparent 1px);background-size:7vw 7vw;mask-image:linear-gradient(90deg,transparent,#000)}
+.after-content{height:100%;padding:8vh 6vw;position:relative}
+.after small{font:700 12px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.15em;color:var(--red)}
+.after h1{font:900 clamp(55px,8vw,130px)/.78 Arial;margin:8vh 0 0;letter-spacing:-.075em;position:relative}.after h1 span{color:transparent;-webkit-text-stroke:1px var(--paper)}
+.after .claim{position:absolute;left:6vw;bottom:11%;font:18px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#aaa}.after .claim strong{color:var(--paper)}
+.proof-ring{position:absolute;right:8%;top:25%;width:31vw;max-width:460px;aspect-ratio:1;border:1px solid #3d3d40;border-radius:50%;animation:spin 18s linear infinite}
+.proof-ring:before,.proof-ring:after{content:"";position:absolute;border-radius:50%;inset:17%;border:1px dashed #555}.proof-ring:after{inset:39%;border:0;background:var(--red);border-radius:0;animation:core 3.5s cubic-bezier(.2,.8,.2,1) infinite}
+.proof-ring i{position:absolute;width:9px;height:9px;background:var(--paper);left:calc(50% - 4px);top:-5px}.proof-ring i:last-child{top:auto;bottom:-5px;background:var(--red)}
+.split-line{position:absolute;z-index:15;top:68px;bottom:0;left:var(--split);width:2px;background:var(--red);transform:translateX(-1px);box-shadow:0 0 25px rgba(200,30,30,.6)}
+.handle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;background:var(--red);display:grid;place-items:center;color:#fff;font:700 17px "Helvetica Neue",Helvetica,Arial,sans-serif;cursor:ew-resize;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.label{position:absolute;top:88px;z-index:17;font:700 11px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.12em;padding:8px 10px}.label.before-label{left:3vw;background:#ddd;color:#555}.label.after-label{right:3vw;background:var(--red);color:#fff}
+.caption{position:absolute;z-index:18;bottom:24px;left:50%;transform:translateX(-50%);font:700 11px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.11em;color:#bbb;background:rgba(11,11,12,.82);padding:11px 15px;white-space:nowrap}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes core{0%,100%{transform:scale(.25) rotate(0);opacity:.25}50%{transform:scale(1) rotate(90deg);opacity:1}}
+@media(max-width:700px){.before-content,.after-content{padding-inline:7vw}.before h1{font-size:11vw}.after h1{font-size:16vw}.proof-ring{top:auto;bottom:12%;right:7%;width:48vw}.caption{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+  <header><a class="brand" href="index.html"><img src="assets/dayan-mark-on-dark.svg" alt="">DAYAN MOTION ATLAS</a><span>CONCEPT C / COMPARISON</span><span class="badge">DRAG THE RED LINE</span></header>
+  <div class="compare">
+    <section class="before">
+      <div class="before-content">
+        <small>AI-GENERATED DECK / DEFAULT</small>
+        <h1>AI Reliability<br>Presentation</h1>
+        <p>Our system improves trust, safety, and transparency through a comprehensive set of capabilities.</p>
+        <div class="bad-chart"><i></i><i></i><i></i><i></i></div>
+      </div>
+    </section>
+    <section class="after">
+      <div class="after-grid"></div>
+      <div class="after-content">
+        <small>DIRECTED WITH SEMANTIC MOTION / 03</small>
+        <h1>TRUST<br><span>NEEDS</span><br>CONTROL.</h1>
+        <p class="claim">The same content. A different cognitive result.<br><strong>Motion now carries the argument.</strong></p>
+        <div class="proof-ring"><i></i><i></i></div>
+      </div>
+    </section>
+    <div class="split-line"><div class="handle" role="slider" aria-label="Compare before and after" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50" tabindex="0">↔</div></div>
+    <span class="label before-label">BEFORE / TEMPLATE</span><span class="label after-label">AFTER / DIRECTED</span>
+    <div class="caption">SAME INFORMATION · DIFFERENT ATTENTION · DRAG TO COMPARE</div>
+  </div>
+</div>
+<script>
+const frame=document.querySelector("#frame"),handle=document.querySelector(".handle");let dragging=false,auto=true,start=performance.now();
+function setSplit(p){p=Math.max(8,Math.min(92,p));frame.style.setProperty("--split",p+"%");handle.setAttribute("aria-valuenow",Math.round(p))}
+function point(e){const x=e.touches?e.touches[0].clientX:e.clientX;setSplit(x/innerWidth*100)}
+handle.addEventListener("pointerdown",e=>{dragging=true;auto=false;handle.setPointerCapture(e.pointerId)});
+addEventListener("pointermove",e=>{if(dragging)point(e)});addEventListener("pointerup",()=>dragging=false);
+handle.addEventListener("keydown",e=>{const n=Number(handle.getAttribute("aria-valuenow"));if(e.key==="ArrowLeft"){auto=false;setSplit(n-3)}if(e.key==="ArrowRight"){auto=false;setSplit(n+3)}});
+function loop(t){if(auto&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const p=50+33*Math.sin((t-start)/2200);setSplit(p)}requestAnimationFrame(loop)}requestAnimationFrame(loop);
+</script>
+</body></html>
